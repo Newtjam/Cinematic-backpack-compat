@@ -1,0 +1,9 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "dev.cinematicbackpackcompat.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "mixins": ["RecipeSyncPayloadMixin"],
+  "client": ["TableRecipeGuideMixin"],
+  "injectors": {"defaultRequire": 1}
+}

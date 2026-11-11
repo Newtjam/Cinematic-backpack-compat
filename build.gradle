@@ -1,0 +1,49 @@
+plugins {
+    id 'net.fabricmc.fabric-loom' version '1.17.21'
+}
+
+group = 'dev.cinematicbackpackcompat'
+version = project.mod_version
+base.archivesName = "CinematicBackpackCompat-Fabric-${project.minecraft_version}"
+
+repositories {
+    mavenCentral()
+    maven { url = 'https://maven.fabricmc.net/' }
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${project.minecraft_version}"
+    mappings loom.officialMojangMappings()
+    modImplementation "net.fabricmc:fabric-loader:${project.fabric_loader_version}"
+
+    // Download the corresponding mod releases into libs/ to compile against them.
+    modCompileOnly files('libs/cinematic.jar')
+    modCompileOnly files('libs/travelersbackpack.jar')
+}
+
+processResources {
+    inputs.property 'mod_version', project.mod_version
+    inputs.property 'minecraft_version', project.minecraft_version
+    inputs.property 'travelersbackpack_version', project.travelersbackpack_version
+    filesMatching('fabric.mod.json') {
+        expand(
+            mod_version: project.mod_version,
+            minecraft_version: project.minecraft_version,
+            travelersbackpack_version: project.travelersbackpack_version
+        )
+    }
+}
+
+java {
+    toolchain.languageVersion = JavaLanguageVersion.of(25)
+    withSourcesJar()
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = 25
+}
+
+tasks.named('jar') {
+    from('LICENSE')
+}
