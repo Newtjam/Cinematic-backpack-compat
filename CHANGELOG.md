@@ -1,13 +1,18 @@
 # Changelog
 
-## 1.0.0-beta.1
+## 1.0.1 — Minecraft 26.3 (Fabric)
 
-- Unified the release version across Minecraft 26.2 and 26.3.
-- Cleaned project metadata and added distribution license documentation.
-- Kept the known-working compatibility classes unchanged.
-- Added a shared source project, upgrade notes, and a test matrix.
+- Expanded the supported Traveler's Backpack dependency range from exactly 11.4.3 to `>=11.4.3 <11.5.0`.
+- Confirmed singleplayer compatibility with Traveler's Backpack 11.4.3 and 11.4.6 on Minecraft 26.3.
+- Kept the existing recipe synchronization and cinematic recipe-guide implementation unchanged.
+- Dedicated multiplayer remains untested. The range permits other 11.4.x versions but does not guarantee they work.
 
-## Prior development
+## 1.0.0-beta.1 — Prior release
 
-- 26.2: 0.1.9 beta passed singleplayer crafting and recipe-guide tests.
-- 26.3: 0.2.0 experimental was confirmed working in singleplayer.
+- Packaged the working 26.2 and 26.3 compatibility code with shared source, license and documentation.
+- Provided cinematic backpack crafting previews and recipe-guide integration.
+
+## Development history
+
+- 26.2: version 0.1.9 tested in singleplayer.
+- 26.3: version 0.2.0 tested in singleplayer.

@@ -14,6 +14,6 @@
     "minecraft": "${minecraft_version}",
     "java": ">=25",
     "cinematic": "0.18.30",
-    "travelersbackpack": "${travelersbackpack_version}"
+    "travelersbackpack": ">=${travelersbackpack_version} <11.5.0"
   }
 }
